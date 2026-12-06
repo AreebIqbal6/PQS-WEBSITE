@@ -19,7 +19,7 @@ export default function FloatingWhatsApp() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 15, scale: 0.95 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="mb-4 w-80 rounded-2xl bg-[#0A1E35] border border-pqs-gold/40 shadow-[0_12px_40px_rgba(0,0,0,0.6)] p-5 text-white backdrop-blur-2xl"
+            className="mb-4 w-80 rounded-2xl bg-[#0A1E35] border border-pqs-gold/40 shadow-[0_12px_40px_rgba(0,0,0,0.6)] p-5 text-white"
           >
             <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
               <div className="flex items-center gap-2.5">

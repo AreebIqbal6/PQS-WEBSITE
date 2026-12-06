@@ -75,7 +75,7 @@ export default function SplitInfoSection() {
                <div className="absolute inset-0 bg-pqs-navy/15 mix-blend-overlay"></div>
                
                {/* Anchored Stats Card */}
-               <div className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-xl border border-white/70 shadow-lg rounded-xl p-5 flex justify-between items-center">
+               <div className="absolute bottom-6 left-6 right-6 bg-white border border-gray-200 shadow-lg rounded-xl p-5 flex justify-between items-center">
                   <div>
                     <div className="text-pqs-navy font-bold text-3xl font-montserrat tracking-tight">100%</div>
                     <div className="text-gray-700 font-lato font-medium text-xs tracking-wide">Quality Focus</div>

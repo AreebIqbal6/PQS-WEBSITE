@@ -1,20 +1,9 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import SmoothScrolling from "./components/SmoothScrolling";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
-
-const headingFont = Plus_Jakarta_Sans({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-});
-
-const bodyFont = Inter({
-  variable: "--font-lato",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Precision Quality Services (PQS) | Making Compliance Real",
@@ -32,7 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${headingFont.variable} ${bodyFont.variable} antialiased font-sans flex flex-col min-h-screen`}
+        className="antialiased font-sans flex flex-col min-h-screen"
       >
         <SmoothScrolling>
           <Header />

@@ -23,7 +23,7 @@ export default function AccreditationsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-6"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A1E35] border border-white/15 mb-6"
           >
             <ShieldCheck size={15} className="text-pqs-gold" />
             <span className="text-pqs-gold font-montserrat font-semibold text-xs tracking-wide">
@@ -65,7 +65,7 @@ export default function AccreditationsSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
               whileHover={{ y: -4 }}
-              className="group relative rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 hover:border-pqs-gold/40 p-6 flex flex-col justify-between transition-all duration-200 hover:shadow-xl"
+              className="group relative rounded-2xl bg-[#0B1D33] border border-white/10 hover:border-pqs-gold/40 p-6 flex flex-col justify-between transition-all duration-200 hover:shadow-xl"
             >
               <div>
                 {/* Badge Card Wrapper */}
@@ -143,7 +143,7 @@ export default function AccreditationsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mt-16 rounded-2xl bg-white/[0.04] border border-white/10 p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8 backdrop-blur-xl"
+          className="mt-16 rounded-2xl bg-[#0B1D33] border border-white/15 p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8"
         >
           <div className="max-w-2xl text-center md:text-left">
             <h4 className="text-2xl md:text-3xl font-montserrat font-bold text-white mb-2">

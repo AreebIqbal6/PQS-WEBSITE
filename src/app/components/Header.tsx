@@ -121,7 +121,7 @@ export default function Header() {
           <div 
             className={`relative flex justify-between items-center transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] rounded-full ${
               (isScrolled || mobileMenuOpen)
-                ? 'bg-[#0A1E35]/45 backdrop-blur-2xl saturate-190 border border-white/20 shadow-none px-6 py-2 text-white' 
+                ? 'bg-[#0A1E35] border border-white/15 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.65)] px-6 py-2 text-white' 
                 : 'bg-transparent border border-transparent shadow-none px-4 sm:px-6 py-3 text-white'
             }`}
             style={(isScrolled || mobileMenuOpen) ? {
@@ -247,7 +247,7 @@ export default function Header() {
               transition={{ duration: 0.25, ease: "easeOut" }}
               className="lg:hidden container mx-auto px-4 mt-3"
             >
-              <div className="bg-[#0A1E35]/95 backdrop-blur-2xl border border-white/20 rounded-3xl p-6 flex flex-col gap-5 text-white font-montserrat font-medium text-sm tracking-wide shadow-2xl">
+              <div className="bg-[#0A1E35] border border-white/20 rounded-3xl p-6 flex flex-col gap-5 text-white font-montserrat font-medium text-sm tracking-wide shadow-2xl">
                 <Link 
                   href="/" 
                   onClick={() => setMobileMenuOpen(false)}
@@ -314,7 +314,7 @@ export default function Header() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-[#061221]/80 backdrop-blur-md"
+              className="fixed inset-0 bg-[#061221]/85"
             />
 
             <motion.div

@@ -25,7 +25,7 @@ export default function ServicesCards() {
               variants={fadeInUp} 
               whileHover={{ y: -4 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
-              className="bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-2xl p-8 group transition-all duration-200 relative overflow-hidden h-full cursor-pointer hover:shadow-xl hover:border-pqs-gold/40"
+              className="bg-[#0B1D33] border border-white/10 rounded-2xl p-8 group transition-all duration-200 relative overflow-hidden h-full cursor-pointer hover:shadow-xl hover:border-pqs-gold/40"
             >
               <div className="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 group-hover:border-pqs-gold/40 transition-colors duration-200">
                 <BookOpen size={24} className="text-pqs-gold" />
@@ -46,7 +46,7 @@ export default function ServicesCards() {
               variants={fadeInUp} 
               whileHover={{ y: -4 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
-              className="bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-2xl p-8 group transition-all duration-200 relative overflow-hidden h-full md:translate-y-6 cursor-pointer hover:shadow-xl hover:border-pqs-gold/40"
+              className="bg-[#0B1D33] border border-white/10 rounded-2xl p-8 group transition-all duration-200 relative overflow-hidden h-full md:translate-y-6 cursor-pointer hover:shadow-xl hover:border-pqs-gold/40"
             >
               <div className="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 group-hover:border-pqs-gold/40 transition-colors duration-200">
                 <Layers size={24} className="text-pqs-gold" />
@@ -67,7 +67,7 @@ export default function ServicesCards() {
               variants={fadeInUp} 
               whileHover={{ y: -4 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
-              className="bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-2xl p-8 group transition-all duration-200 relative overflow-hidden h-full cursor-pointer hover:shadow-xl hover:border-pqs-gold/40"
+              className="bg-[#0B1D33] border border-white/10 rounded-2xl p-8 group transition-all duration-200 relative overflow-hidden h-full cursor-pointer hover:shadow-xl hover:border-pqs-gold/40"
             >
               <div className="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 group-hover:border-pqs-gold/40 transition-colors duration-200">
                 <Search size={24} className="text-pqs-gold" />
