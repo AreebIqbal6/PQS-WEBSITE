@@ -52,8 +52,19 @@ body {
 }
 
 /* Real WebGL Liquid Glass is rendered via @ybouane/liquidglass (zero CSS backdrop-filter blur anywhere) */
-#pqs-hero-liquid-root > [data-liquid-glass='true'] {
+[data-liquid-ready="false"] > .pqs-liquid-shell {
+  background: rgba(6, 18, 33, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 18px 42px -18px rgba(0, 0, 0, 0.55);
+}
+
+[data-liquid-ready="true"] > .pqs-liquid-shell {
   background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition: background-color 220ms ease, border-color 220ms ease;
 }
 
 /* Highly optimized GPU-accelerated texture pattern (replaces CPU-heavy SVG feTurbulence) */

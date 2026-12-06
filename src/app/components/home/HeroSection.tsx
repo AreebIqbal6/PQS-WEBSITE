@@ -2,16 +2,16 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
 
 const TITLE_GLASS_CONFIG = JSON.stringify({
-  blurAmount: 0.34,
-  chromAberration: 0.18,
+  blurAmount: 0.48,
+  chromAberration: 0.16,
   cornerRadius: 28,
   zRadius: 28,
   refraction: 1.15,
-  edgeHighlight: 0.15,
-  specular: 0.24,
+  edgeHighlight: 0.18,
+  specular: 0.26,
   fresnel: 1.0,
   brightness: -0.24,
   shadowOpacity: 0.34,
@@ -21,11 +21,13 @@ const PRIMARY_BTN_CONFIG = JSON.stringify({
   button: true,
   cornerRadius: 16,
   zRadius: 16,
-  blurAmount: 0.3,
+  blurAmount: 0.46,
   chromAberration: 0.14,
-  refraction: 1.06,
+  refraction: 1.08,
   edgeHighlight: 0.18,
-  brightness: -0.16,
+  specular: 0.24,
+  fresnel: 0.95,
+  brightness: -0.18,
   shadowOpacity: 0.28,
 });
 
@@ -33,47 +35,27 @@ const SECONDARY_BTN_CONFIG = JSON.stringify({
   button: true,
   cornerRadius: 16,
   zRadius: 16,
-  blurAmount: 0.28,
+  blurAmount: 0.46,
   chromAberration: 0.14,
-  refraction: 1.06,
-  edgeHighlight: 0.16,
+  refraction: 1.08,
+  edgeHighlight: 0.18,
+  specular: 0.24,
+  fresnel: 0.95,
   brightness: -0.22,
   shadowOpacity: 0.26,
 });
 
-const FLOAT_PANEL_1_CONFIG = JSON.stringify({
-  floating: true,
+const CARD_FROSTED_CONFIG = JSON.stringify({
+  button: true,
   cornerRadius: 24,
   zRadius: 24,
-  blurAmount: 0.24,
+  blurAmount: 0.5,
   chromAberration: 0.16,
-  refraction: 1.12,
-  edgeHighlight: 0.15,
+  refraction: 1.14,
+  edgeHighlight: 0.18,
+  specular: 0.26,
+  fresnel: 1.0,
   brightness: -0.26,
-  shadowOpacity: 0.3,
-});
-
-const FLOAT_PANEL_2_CONFIG = JSON.stringify({
-  floating: true,
-  cornerRadius: 24,
-  zRadius: 24,
-  blurAmount: 0.38,
-  chromAberration: 0.16,
-  refraction: 1.12,
-  edgeHighlight: 0.15,
-  brightness: -0.26,
-  shadowOpacity: 0.3,
-});
-
-const FLOAT_PANEL_3_CONFIG = JSON.stringify({
-  floating: true,
-  cornerRadius: 24,
-  zRadius: 24,
-  blurAmount: 0.32,
-  chromAberration: 0.16,
-  refraction: 1.12,
-  edgeHighlight: 0.15,
-  brightness: -0.28,
   shadowOpacity: 0.3,
 });
 
@@ -98,24 +80,55 @@ const HERO_SLIDES = [
   },
 ] as const;
 
+const DIVISIONS = [
+  {
+    id: "pqs-glass-d1",
+    code: "Division 01",
+    title: "ISO 17025 Testing",
+    desc: "Accredited physical, chemical, fiber composition & colorfastness laboratory verification for global buyers.",
+    href: "/standards/iso-17025",
+  },
+  {
+    id: "pqs-glass-d2",
+    code: "Division 02",
+    title: "Global Certifications",
+    desc: "End-to-end compliance readiness for GOTS, GRS, OCS, RCS, ZDHC, PPWR & EN 15343 export mandates.",
+    href: "/services",
+  },
+  {
+    id: "pqs-glass-d3",
+    code: "Division 03",
+    title: "Supply Chain Audits",
+    desc: "Independent technical assessments, social & environmental factory inspections, and corrective action closure.",
+    href: "/audits",
+  },
+] as const;
+
 interface LiquidGlassInstance {
   destroy: () => void;
   markChanged: (el?: HTMLElement) => void;
 }
 
 /**
- * Real WebGL Refractive Frosted Liquid Glass Hero powered strictly by @ybouane/liquidglass.
- * Zero CSS backdrop-filter or CSS blur anywhere — optical refraction, frosting, chromatic aberration,
- * Fresnel reflections, and specular edge highlights are rendered live by WebGL shaders.
+ * Fast-loading, uniformly frosted @ybouane/liquidglass WebGL Hero for PQS.
+ * Zero drag glass, zero CSS backdrop-blur, smooth scene switching.
  */
 export default function HeroSection() {
   const rootRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLImageElement>(null);
   const instanceRef = useRef<LiquidGlassInstance | null>(null);
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
+  const [transitioning, setTransitioning] = useState(false);
   const [glassReady, setGlassReady] = useState(false);
 
   const activeSlide = HERO_SLIDES[activeSlideIdx];
+
+  useEffect(() => {
+    HERO_SLIDES.forEach((slide) => {
+      const preload = new window.Image();
+      preload.src = slide.src;
+    });
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -125,9 +138,7 @@ export default function HeroSection() {
       const bg = bgRef.current;
       if (!root) return;
 
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
-      }
+      const modPromise = import("@ybouane/liquidglass");
 
       if (bg && !bg.complete) {
         await new Promise<void>((resolve) => {
@@ -137,15 +148,12 @@ export default function HeroSection() {
         });
       }
 
-      if (cancelled) return;
-
-      const { LiquidGlass } = await import("@ybouane/liquidglass");
+      const { LiquidGlass } = await modPromise;
       if (cancelled || !rootRef.current) return;
 
       const glassElements = Array.from(
         rootRef.current.querySelectorAll<HTMLElement>(":scope > [data-liquid-glass='true']")
       );
-
       if (glassElements.length === 0) return;
 
       try {
@@ -176,24 +184,31 @@ export default function HeroSection() {
     };
   }, []);
 
+  const handleSceneChange = (idx: number) => {
+    if (idx === activeSlideIdx) return;
+    setTransitioning(true);
+    window.setTimeout(() => {
+      setActiveSlideIdx(idx);
+      window.requestAnimationFrame(() => {
+        if (instanceRef.current && bgRef.current) {
+          instanceRef.current.markChanged(bgRef.current);
+        }
+        window.setTimeout(() => setTransitioning(false), 180);
+      });
+    }, 150);
+  };
+
   return (
     <section
       aria-label="Precision Quality Services Hero"
-      className="relative w-full pt-20 bg-[#061221]"
+      className="relative w-full pt-20 bg-[#061221] overflow-hidden"
     >
-      {/*
-        Single @ybouane/liquidglass WebGL Root:
-        - Background <img> is a direct sibling so WebGL samples it directly via ctx.drawImage.
-        - Every refractive glass panel & button is a direct child of this root.
-        - Zero CSS backdrop-filter / blur anywhere.
-      */}
       <div
         ref={rootRef}
         id="pqs-hero-liquid-root"
         data-liquid-ready={glassReady ? "true" : "false"}
-        className="relative w-full min-h-[calc(100dvh-5rem)] grid grid-cols-1 lg:grid-cols-6 gap-5 sm:gap-6 px-4 sm:px-8 lg:px-14 py-12 sm:py-16 lg:py-20 content-center items-center overflow-hidden"
+        className="relative w-full min-h-[calc(100dvh-5rem)] grid grid-cols-1 lg:grid-cols-6 gap-5 sm:gap-6 px-4 sm:px-8 lg:px-14 pt-12 sm:pt-16 pb-24 sm:pb-28 content-center items-center overflow-hidden"
       >
-        {/* Background Photography (Sampled directly by @ybouane/liquidglass WebGL shader) */}
         <img
           ref={bgRef}
           src={activeSlide.src}
@@ -201,29 +216,21 @@ export default function HeroSection() {
           width={1920}
           height={1080}
           fetchPriority="high"
+          decoding="sync"
           onLoad={() => {
             if (instanceRef.current && bgRef.current) {
               instanceRef.current.markChanged(bgRef.current);
             }
           }}
-          className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none select-none"
+          className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none select-none transition-opacity duration-300 ease-out"
+          style={{ opacity: transitioning ? 0.55 : 1 }}
         />
 
-        {/* Subtle navy atmospheric scrim (pure opacity gradient, zero CSS blur) */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-[1] pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(6, 18, 33, 0.44) 0%, rgba(6, 18, 33, 0.28) 48%, rgba(6, 18, 33, 0.64) 100%)",
-          }}
-        />
-
-        {/* Glass 1: Primary Frosted Liquid Glass Hero Title Panel */}
+        {/* Glass 1: Primary Frosted Title Panel */}
         <div
           data-liquid-glass="true"
           data-config={TITLE_GLASS_CONFIG}
-          className="lg:col-span-6 justify-self-center w-full max-w-4xl relative z-[2] px-6 sm:px-12 py-9 sm:py-12 text-center"
+          className="pqs-liquid-shell lg:col-span-6 justify-self-center w-full max-w-4xl relative z-[2] px-6 sm:px-12 py-9 sm:py-12 text-center rounded-[28px]"
         >
           <div className="relative z-[2] space-y-5">
             <Link
@@ -251,13 +258,13 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Glass 2: Primary WebGL Liquid Glass CTA Button */}
+        {/* Glass 2: Primary Frosted Button */}
         <Link
           id="pqs-glass-cta-1"
           href="/contact"
           data-liquid-glass="true"
           data-config={PRIMARY_BTN_CONFIG}
-          className="lg:col-span-3 lg:justify-self-end justify-self-center relative z-[2] inline-flex items-center justify-center px-7 py-4 text-[#e8d28a] hover:text-white font-montserrat text-sm font-semibold no-underline transition-colors"
+          className="pqs-liquid-shell lg:col-span-3 lg:justify-self-end justify-self-center relative z-[2] inline-flex items-center justify-center px-7 py-4 text-[#e8d28a] hover:text-white font-montserrat text-sm font-semibold no-underline transition-colors rounded-[16px]"
         >
           <span className="relative z-[2] inline-flex items-center gap-2.5 [text-shadow:0_1px_10px_rgba(0,0,0,0.85)]">
             <span>Schedule an Audit</span>
@@ -265,13 +272,13 @@ export default function HeroSection() {
           </span>
         </Link>
 
-        {/* Glass 3: Secondary WebGL Liquid Glass CTA Button */}
+        {/* Glass 3: Secondary Frosted Button */}
         <Link
           id="pqs-glass-cta-2"
           href="/#accreditations"
           data-liquid-glass="true"
           data-config={SECONDARY_BTN_CONFIG}
-          className="lg:col-span-3 lg:justify-self-start justify-self-center relative z-[2] inline-flex items-center justify-center px-7 py-4 text-white font-montserrat text-sm font-semibold no-underline"
+          className="pqs-liquid-shell lg:col-span-3 lg:justify-self-start justify-self-center relative z-[2] inline-flex items-center justify-center px-7 py-4 text-white font-montserrat text-sm font-semibold no-underline rounded-[16px]"
         >
           <span className="relative z-[2] inline-flex items-center gap-2.5 [text-shadow:0_1px_10px_rgba(0,0,0,0.85)]">
             <ShieldCheck size={16} className="text-[#e8d28a]" />
@@ -279,93 +286,55 @@ export default function HeroSection() {
           </span>
         </Link>
 
-        {/* Glass 4: Draggable Floating Frosted Glass Panel — ISO 17025 Testing */}
-        <div
-          id="pqs-glass-fp1"
-          data-liquid-glass="true"
-          data-config={FLOAT_PANEL_1_CONFIG}
-          className="lg:col-span-2 relative z-[3] p-6 sm:p-7 cursor-grab active:cursor-grabbing select-none"
-        >
-          <div className="relative z-[2] space-y-2.5 text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.8)]">
-            <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] text-[#e8d28a]">
-              <span>Division 01</span>
-              <span className="text-white/80">Drag glass</span>
+        {/* Glass 4–6: Clickable Frosted Division Cards (No Drag Glass!) */}
+        {DIVISIONS.map((card) => (
+          <Link
+            key={card.id}
+            id={card.id}
+            href={card.href}
+            data-liquid-glass="true"
+            data-config={CARD_FROSTED_CONFIG}
+            className="pqs-liquid-shell group lg:col-span-2 relative z-[3] p-6 sm:p-7 no-underline rounded-[24px] block"
+          >
+            <div className="relative z-[2] space-y-2.5 text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.8)]">
+              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] text-[#e8d28a]">
+                <span>{card.code}</span>
+                <ArrowUpRight
+                  size={15}
+                  className="text-white/85 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </div>
+              <h2 className="text-lg sm:text-xl font-montserrat font-bold tracking-[-0.02em]">
+                {card.title}
+              </h2>
+              <p className="text-xs sm:text-[13px] font-lato text-white/90 leading-relaxed">
+                {card.desc}
+              </p>
             </div>
-            <h2 className="text-lg sm:text-xl font-montserrat font-bold tracking-[-0.02em]">
-              ISO 17025 Testing
-            </h2>
-            <p className="text-xs sm:text-[13px] font-lato text-white/90 leading-relaxed">
-              Accredited physical, chemical, fiber composition &amp; colorfastness laboratory
-              verification for global buyers.
-            </p>
-          </div>
-        </div>
+          </Link>
+        ))}
+      </div>
 
-        {/* Glass 5: Draggable Floating Frosted Glass Panel — Eco Certifications */}
-        <div
-          id="pqs-glass-fp2"
-          data-liquid-glass="true"
-          data-config={FLOAT_PANEL_2_CONFIG}
-          className="lg:col-span-2 relative z-[3] p-6 sm:p-7 cursor-grab active:cursor-grabbing select-none"
-        >
-          <div className="relative z-[2] space-y-2.5 text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.8)]">
-            <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] text-[#e8d28a]">
-              <span>Division 02</span>
-              <span className="text-white/80">Drag glass</span>
-            </div>
-            <h2 className="text-lg sm:text-xl font-montserrat font-bold tracking-[-0.02em]">
-              Global Certifications
-            </h2>
-            <p className="text-xs sm:text-[13px] font-lato text-white/90 leading-relaxed">
-              End-to-end compliance readiness for GOTS, GRS, OCS, RCS, ZDHC, PPWR &amp; EN 15343
-              export mandates.
-            </p>
-          </div>
-        </div>
-
-        {/* Glass 6: Draggable Floating Frosted Glass Panel — Factory Audits */}
-        <div
-          id="pqs-glass-fp3"
-          data-liquid-glass="true"
-          data-config={FLOAT_PANEL_3_CONFIG}
-          className="lg:col-span-2 relative z-[3] p-6 sm:p-7 cursor-grab active:cursor-grabbing select-none"
-        >
-          <div className="relative z-[2] space-y-2.5 text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.8)]">
-            <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] text-[#e8d28a]">
-              <span>Division 03</span>
-              <span className="text-white/80">Drag glass</span>
-            </div>
-            <h2 className="text-lg sm:text-xl font-montserrat font-bold tracking-[-0.02em]">
-              Supply Chain Audits
-            </h2>
-            <p className="text-xs sm:text-[13px] font-lato text-white/90 leading-relaxed">
-              Independent technical assessments, social &amp; environmental factory inspections,
-              and corrective action closure.
-            </p>
-          </div>
-        </div>
-
-        {/* Scene Switcher (lets visitors experience live WebGL refraction across 3 real PQS environments) */}
-        <div className="lg:col-span-6 justify-self-center relative z-[4] flex flex-wrap items-center justify-center gap-2 pt-2">
-          {HERO_SLIDES.map((slide, idx) => {
-            const selected = idx === activeSlideIdx;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                onClick={() => setActiveSlideIdx(idx)}
-                aria-pressed={selected}
-                className={`px-4 py-2 text-xs font-montserrat font-medium tracking-wide rounded-md border transition-colors cursor-pointer ${
-                  selected
-                    ? "bg-[#C8A951] text-[#061221] border-[#C8A951]"
-                    : "bg-[#061221]/85 text-white/90 border-white/25 hover:bg-[#0A1E35] hover:border-[#C8A951]/60"
-                }`}
-              >
-                {slide.label}
-              </button>
-            );
-          })}
-        </div>
+      {/* Smooth Scene Switcher Bar (Outside WebGL root) */}
+      <div className="absolute bottom-6 inset-x-0 z-20 flex flex-wrap items-center justify-center gap-2 px-4">
+        {HERO_SLIDES.map((slide, idx) => {
+          const selected = idx === activeSlideIdx;
+          return (
+            <button
+              key={slide.id}
+              type="button"
+              onClick={() => handleSceneChange(idx)}
+              aria-pressed={selected}
+              className={`px-4 py-2 text-xs font-montserrat font-medium tracking-wide rounded-md border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
+                selected
+                  ? "bg-[#C8A951] text-[#061221] border-[#C8A951] shadow-sm"
+                  : "bg-[#061221]/85 text-white/90 border-white/25 hover:bg-[#0A1E35] hover:border-[#C8A951]/60"
+              }`}
+            >
+              {slide.label}
+            </button>
+          );
+        })}
       </div>
     </section>
   );
