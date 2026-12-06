@@ -19,6 +19,7 @@ import {
   Award
 } from 'lucide-react';
 import { Standard, STANDARDS_CATALOG } from '@/data/standards';
+import { RealLiquidGlassLayer } from '@/app/components/ui/RealLiquidGlass';
 
 interface Props {
   standard: Standard;
@@ -157,23 +158,27 @@ Official Email: precisionqualityserviceslabs@gmail.com
 
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12 max-w-6xl">
-            <div className="bg-[#0B1D33] rounded-2xl p-4 sm:p-5 border border-white/15 flex flex-col justify-between min-h-[96px]">
-              <div className="text-[11px] font-montserrat text-pqs-gold font-bold uppercase tracking-wider">Turnaround</div>
-              <div className="text-sm sm:text-base font-montserrat font-bold text-white mt-1.5 leading-snug break-words">{standard.turnaround}</div>
+            <div className="relative bg-transparent rounded-2xl p-4 sm:p-5 border border-transparent flex flex-col justify-between min-h-[96px]">
+              <RealLiquidGlassLayer cornerRadius={16} variant="dark" blurAmount={0.44} />
+              <div className="relative z-10 text-[11px] font-montserrat text-pqs-gold font-bold uppercase tracking-wider">Turnaround</div>
+              <div className="relative z-10 text-sm sm:text-base font-montserrat font-bold text-white mt-1.5 leading-snug break-words">{standard.turnaround}</div>
             </div>
-            <div className="bg-[#0B1D33] rounded-2xl p-4 sm:p-5 border border-white/15 flex flex-col justify-between min-h-[96px]">
-              <div className="text-[11px] font-montserrat text-pqs-gold font-bold uppercase tracking-wider">Certificate Validity</div>
-              <div className="text-sm sm:text-base font-montserrat font-bold text-white mt-1.5 leading-snug break-words" title={standard.validity}>{standard.validity}</div>
+            <div className="relative bg-transparent rounded-2xl p-4 sm:p-5 border border-transparent flex flex-col justify-between min-h-[96px]">
+              <RealLiquidGlassLayer cornerRadius={16} variant="dark" blurAmount={0.44} />
+              <div className="relative z-10 text-[11px] font-montserrat text-pqs-gold font-bold uppercase tracking-wider">Certificate Validity</div>
+              <div className="relative z-10 text-sm sm:text-base font-montserrat font-bold text-white mt-1.5 leading-snug break-words" title={standard.validity}>{standard.validity}</div>
             </div>
-            <div className="bg-[#0B1D33] rounded-2xl p-4 sm:p-5 border border-white/15 flex flex-col justify-between min-h-[96px]">
-              <div className="text-[11px] font-montserrat text-pqs-gold font-bold uppercase tracking-wider">Scope Regime</div>
-              <div className="text-sm sm:text-base font-montserrat font-bold text-white mt-1.5 leading-snug break-words" title={standard.iafSector}>
+            <div className="relative bg-transparent rounded-2xl p-4 sm:p-5 border border-transparent flex flex-col justify-between min-h-[96px]">
+              <RealLiquidGlassLayer cornerRadius={16} variant="dark" blurAmount={0.44} />
+              <div className="relative z-10 text-[11px] font-montserrat text-pqs-gold font-bold uppercase tracking-wider">Scope Regime</div>
+              <div className="relative z-10 text-sm sm:text-base font-montserrat font-bold text-white mt-1.5 leading-snug break-words" title={standard.iafSector}>
                 {standard.iafSector}
               </div>
             </div>
-            <div className="bg-[#0B1D33] rounded-2xl p-4 sm:p-5 border border-white/15 flex flex-col justify-between min-h-[96px]">
-              <div className="text-[11px] font-montserrat text-pqs-gold font-bold uppercase tracking-wider">Buyer Acceptance</div>
-              <div className="text-sm sm:text-base font-montserrat font-bold text-white mt-1.5 leading-snug break-words">Globally Endorsed</div>
+            <div className="relative bg-transparent rounded-2xl p-4 sm:p-5 border border-transparent flex flex-col justify-between min-h-[96px]">
+              <RealLiquidGlassLayer cornerRadius={16} variant="dark" blurAmount={0.44} />
+              <div className="relative z-10 text-[11px] font-montserrat text-pqs-gold font-bold uppercase tracking-wider">Buyer Acceptance</div>
+              <div className="relative z-10 text-sm sm:text-base font-montserrat font-bold text-white mt-1.5 leading-snug break-words">Globally Endorsed</div>
             </div>
           </div>
 

@@ -6,6 +6,7 @@ import { Menu, X, Search, ArrowRight, ArrowUpRight, ShieldCheck, Check } from 'l
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { STANDARDS_CATALOG } from '@/data/standards';
+import { RealLiquidGlassLayer } from './ui/RealLiquidGlass';
 
 export default function Header() {
   const router = useRouter();
@@ -119,15 +120,20 @@ export default function Header() {
       }`}>
         <div className="container mx-auto px-4 lg:px-8">
           <div 
+            data-pqs-liquid-navbar={(isScrolled || mobileMenuOpen) ? 'true' : 'false'}
             className={`relative flex justify-between items-center transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] rounded-full ${
               (isScrolled || mobileMenuOpen)
-                ? 'bg-[#0A1E35] border border-white/15 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.65)] px-6 py-2 text-white' 
+                ? 'bg-transparent border border-transparent px-6 py-2 text-white' 
                 : 'bg-transparent border border-transparent shadow-none px-4 sm:px-6 py-3 text-white'
             }`}
-            style={(isScrolled || mobileMenuOpen) ? {
-              boxShadow: 'inset 0 1px 1.5px rgba(255, 255, 255, 0.45)',
-            } : undefined}
           >
+            <RealLiquidGlassLayer
+              active={isScrolled || mobileMenuOpen}
+              liveScroll={true}
+              cornerRadius={999}
+              variant="navbar"
+              blurAmount={0.44}
+            />
               {/* Logo */}
             <Link href="/" className="flex items-center group relative z-10" title="PQS - Precision Quality Services">
               <Image 
@@ -247,11 +253,12 @@ export default function Header() {
               transition={{ duration: 0.25, ease: "easeOut" }}
               className="lg:hidden container mx-auto px-4 mt-3"
             >
-              <div className="bg-[#0A1E35] border border-white/20 rounded-3xl p-6 flex flex-col gap-5 text-white font-montserrat font-medium text-sm tracking-wide shadow-2xl">
+              <div className="relative bg-transparent rounded-3xl p-6 flex flex-col gap-5 text-white font-montserrat font-medium text-sm tracking-wide">
+                <RealLiquidGlassLayer active={mobileMenuOpen} liveScroll={true} cornerRadius={24} variant="navbar" blurAmount={0.48} />
                 <Link 
                   href="/" 
                   onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-pqs-gold transition-colors py-1"
+                  className="relative z-10 hover:text-pqs-gold transition-colors py-1"
                 >
                   Home
                 </Link>
@@ -262,14 +269,14 @@ export default function Header() {
                     setMobileMenuOpen(false);
                     handleOurServicesClick(e);
                   }}
-                  className="hover:text-pqs-gold transition-colors py-1"
+                  className="relative z-10 hover:text-pqs-gold transition-colors py-1"
                 >
                   Our Services
                 </Link>
                 <Link 
                   href="/audits" 
                   onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-pqs-gold transition-colors py-1"
+                  className="relative z-10 hover:text-pqs-gold transition-colors py-1"
                 >
                   Audits
                 </Link>
@@ -277,7 +284,7 @@ export default function Header() {
                 <Link 
                   href="/about" 
                   onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-pqs-gold transition-colors py-1"
+                  className="relative z-10 hover:text-pqs-gold transition-colors py-1"
                 >
                   About Us
                 </Link>
@@ -285,7 +292,7 @@ export default function Header() {
                 <Link 
                   href="/contact" 
                   onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-pqs-gold transition-colors py-1"
+                  className="relative z-10 hover:text-pqs-gold transition-colors py-1"
                 >
                   Contact
                 </Link>
@@ -293,7 +300,7 @@ export default function Header() {
                 <Link 
                   href="/contact" 
                   onClick={() => setMobileMenuOpen(false)}
-                  className="bg-pqs-gold hover:bg-white text-pqs-navy font-montserrat font-semibold text-xs tracking-wide px-6 py-3 rounded-full text-center transition-all duration-300 shadow-sm mt-2"
+                  className="relative z-10 bg-pqs-gold hover:bg-white text-pqs-navy font-montserrat font-semibold text-xs tracking-wide px-6 py-3 rounded-full text-center transition-all duration-300 shadow-sm mt-2"
                 >
                   Get a Quote
                 </Link>

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import WhatsAppIcon from './ui/WhatsAppIcon';
+import { RealLiquidGlassLayer } from './ui/RealLiquidGlass';
 
 export default function FloatingWhatsApp() {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,9 +20,10 @@ export default function FloatingWhatsApp() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 15, scale: 0.95 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="mb-4 w-80 rounded-2xl bg-[#0A1E35] border border-pqs-gold/40 shadow-[0_12px_40px_rgba(0,0,0,0.6)] p-5 text-white"
+            className="relative mb-4 w-80 rounded-2xl bg-transparent border border-transparent p-5 text-white"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
+            <RealLiquidGlassLayer active={isOpen} liveScroll={true} cornerRadius={18} variant="navbar" blurAmount={0.46} />
+            <div className="relative z-10 flex items-center justify-between pb-3 border-b border-white/10 mb-3">
               <div className="flex items-center gap-2.5">
                 <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="font-montserrat font-bold text-xs uppercase tracking-wider text-pqs-gold">
@@ -37,7 +39,7 @@ export default function FloatingWhatsApp() {
               </button>
             </div>
 
-            <p className="text-gray-300 font-lato text-xs leading-relaxed mb-4 font-light">
+            <p className="relative z-10 text-gray-300 font-lato text-xs leading-relaxed mb-4 font-light">
               Connect directly with our technical team for instant quotations, audit inquiries, and testing protocols.
             </p>
 
@@ -45,7 +47,7 @@ export default function FloatingWhatsApp() {
               href={`https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2.5 w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-montserrat font-bold text-xs tracking-wider transition-all shadow-lg active:scale-95"
+              className="relative z-10 flex items-center justify-center gap-2.5 w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-montserrat font-bold text-xs tracking-wider transition-all shadow-lg active:scale-95"
             >
               <WhatsAppIcon size={18} className="text-white shrink-0" />
               <span>START WHATSAPP CHAT</span>

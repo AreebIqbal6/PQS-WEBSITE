@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, ShieldCheck, CheckCircle2, FileCheck2 } from 'lucide-react';
 import { getAccreditationStandards } from '@/data/standards';
 import AuditSpecModal from '../ui/AuditSpecModal';
+import { RealLiquidGlassLayer } from '../ui/RealLiquidGlass';
 
 const certifications = getAccreditationStandards();
 
@@ -23,10 +24,11 @@ export default function AccreditationsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A1E35] border border-white/15 mb-6"
+            className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-transparent border border-transparent mb-6"
           >
-            <ShieldCheck size={15} className="text-pqs-gold" />
-            <span className="text-pqs-gold font-montserrat font-semibold text-xs tracking-wide">
+            <RealLiquidGlassLayer cornerRadius={999} variant="dark" blurAmount={0.42} />
+            <ShieldCheck size={15} className="relative z-10 text-pqs-gold" />
+            <span className="relative z-10 text-pqs-gold font-montserrat font-semibold text-xs tracking-wide">
               Accredited Frameworks &bull; Global Standards
             </span>
           </motion.div>
@@ -65,9 +67,10 @@ export default function AccreditationsSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
               whileHover={{ y: -4 }}
-              className="group relative rounded-2xl bg-[#0B1D33] border border-white/10 hover:border-pqs-gold/40 p-6 flex flex-col justify-between transition-all duration-200 hover:shadow-xl"
+              className="group relative rounded-2xl bg-transparent border border-transparent p-6 flex flex-col justify-between transition-all duration-200"
             >
-              <div>
+              <RealLiquidGlassLayer cornerRadius={18} variant="dark" blurAmount={0.44} />
+              <div className="relative z-10">
                 {/* Badge Card Wrapper */}
                 <Link 
                   href={`/standards/${cert.id}`}
@@ -103,7 +106,7 @@ export default function AccreditationsSection() {
               </div>
 
               {/* Bullet Features & Specification Actions */}
-              <div className="border-t border-white/10 pt-4 mt-auto">
+              <div className="relative z-10 border-t border-white/10 pt-4 mt-auto">
                 <ul className="flex flex-col gap-2 mb-5">
                   {cert.features.map((feature, idx) => (
                     <li key={idx} className="flex items-center gap-2 text-xs text-gray-300 font-lato">
@@ -143,9 +146,10 @@ export default function AccreditationsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mt-16 rounded-2xl bg-[#0B1D33] border border-white/15 p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8"
+          className="relative mt-16 rounded-2xl bg-transparent border border-transparent p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8"
         >
-          <div className="max-w-2xl text-center md:text-left">
+          <RealLiquidGlassLayer cornerRadius={18} variant="dark" blurAmount={0.44} />
+          <div className="relative z-10 max-w-2xl text-center md:text-left">
             <h4 className="text-2xl md:text-3xl font-montserrat font-bold text-white mb-2">
               Need Verification or Audit Preparation for Your Facility?
             </h4>
@@ -154,7 +158,7 @@ export default function AccreditationsSection() {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 shrink-0">
+          <div className="relative z-10 flex flex-col sm:flex-row gap-4 shrink-0">
             <Link 
               href="/contact" 
               className="inline-flex items-center justify-center gap-2.5 bg-pqs-gold text-pqs-navy font-montserrat font-semibold text-sm px-7 py-3.5 rounded-xl transition-all duration-200 hover:bg-white shadow-sm hover:shadow hover:-translate-y-0.5"

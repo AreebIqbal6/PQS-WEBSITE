@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { CheckCircle, ArrowRight } from 'lucide-react';
+import { RealLiquidGlassLayer } from '../ui/RealLiquidGlass';
 
 const appleEase: any = [0.16, 1, 0.3, 1];
 const fadeInUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: appleEase } } };
@@ -74,16 +75,17 @@ export default function SplitInfoSection() {
                />
                <div className="absolute inset-0 bg-pqs-navy/15 mix-blend-overlay"></div>
                
-               {/* Anchored Stats Card */}
-               <div className="absolute bottom-6 left-6 right-6 bg-white border border-gray-200 shadow-lg rounded-xl p-5 flex justify-between items-center">
-                  <div>
+               {/* Anchored Stats Card — Real WebGL Frosted Liquid Glass */}
+               <div className="absolute bottom-6 left-6 right-6 bg-transparent border border-transparent rounded-xl p-5 flex justify-between items-center">
+                  <RealLiquidGlassLayer cornerRadius={14} variant="light" blurAmount={0.44} />
+                  <div className="relative z-10">
                     <div className="text-pqs-navy font-bold text-3xl font-montserrat tracking-tight">100%</div>
-                    <div className="text-gray-700 font-lato font-medium text-xs tracking-wide">Quality Focus</div>
+                    <div className="text-gray-800 font-lato font-medium text-xs tracking-wide">Quality Focus</div>
                   </div>
-                  <div className="w-[1px] h-10 bg-gray-200"></div>
-                  <div>
+                  <div className="relative z-10 w-[1px] h-10 bg-pqs-navy/20"></div>
+                  <div className="relative z-10">
                     <div className="text-pqs-navy font-bold text-3xl font-montserrat tracking-tight">360°</div>
-                    <div className="text-gray-700 font-lato font-medium text-xs tracking-wide">Process Mapping</div>
+                    <div className="text-gray-800 font-lato font-medium text-xs tracking-wide">Process Mapping</div>
                   </div>
                </div>
             </div>
