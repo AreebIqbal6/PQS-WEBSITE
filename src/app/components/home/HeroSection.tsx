@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { initFastLiquidGlass, type FastLiquidGlassInstance } from "@/lib/initFastLiquidGlass";
 
 const TITLE_GLASS_CONFIG = JSON.stringify({
   blurAmount: 0.48,
@@ -116,7 +117,7 @@ interface LiquidGlassInstance {
 export default function HeroSection() {
   const rootRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLImageElement>(null);
-  const instanceRef = useRef<LiquidGlassInstance | null>(null);
+  const instanceRef = useRef<FastLiquidGlassInstance | null>(null);
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const [transitioning, setTransitioning] = useState(false);
   const [glassReady, setGlassReady] = useState(false);
@@ -138,8 +139,6 @@ export default function HeroSection() {
       const bg = bgRef.current;
       if (!root) return;
 
-      const modPromise = import("@ybouane/liquidglass");
-
       if (bg && !bg.complete) {
         await new Promise<void>((resolve) => {
           const done = () => resolve();
@@ -148,7 +147,6 @@ export default function HeroSection() {
         });
       }
 
-      const { LiquidGlass } = await modPromise;
       if (cancelled || !rootRef.current) return;
 
       const glassElements = Array.from(
@@ -157,10 +155,7 @@ export default function HeroSection() {
       if (glassElements.length === 0) return;
 
       try {
-        const instance = (await LiquidGlass.init({
-          root: rootRef.current,
-          glassElements,
-        })) as LiquidGlassInstance;
+        const instance = await initFastLiquidGlass(rootRef.current, glassElements);
 
         if (cancelled) {
           instance.destroy();
