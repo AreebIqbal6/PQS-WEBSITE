@@ -77,7 +77,7 @@ export default function SplitInfoSection() {
                
                {/* Anchored Stats Card — Real WebGL Frosted Liquid Glass */}
                <div className="absolute bottom-6 left-6 right-6 bg-transparent border border-transparent rounded-xl p-5 flex justify-between items-center">
-                  <RealLiquidGlassLayer cornerRadius={14} variant="light" blurAmount={0.44} />
+                  <RealLiquidGlassLayer cornerRadius={14} variant="light" blurAmount={0.5} />
                   <div className="relative z-10">
                     <div className="text-pqs-navy font-bold text-3xl font-montserrat tracking-tight">100%</div>
                     <div className="text-gray-800 font-lato font-medium text-xs tracking-wide">Quality Focus</div>

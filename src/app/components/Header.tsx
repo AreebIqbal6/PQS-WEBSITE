@@ -17,6 +17,7 @@ export default function Header() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isMounted, setIsMounted] = useState(false);
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
+  const [overLightSection, setOverLightSection] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
@@ -123,7 +124,7 @@ export default function Header() {
             data-pqs-liquid-navbar={(isScrolled || mobileMenuOpen) ? 'true' : 'false'}
             className={`relative flex justify-between items-center transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] rounded-full ${
               (isScrolled || mobileMenuOpen)
-                ? 'bg-transparent border border-transparent px-6 py-2 text-white' 
+                ? `bg-transparent border border-transparent px-6 py-2 ${overLightSection ? 'text-pqs-navy' : 'text-white'}` 
                 : 'bg-transparent border border-transparent shadow-none px-4 sm:px-6 py-3 text-white'
             }`}
           >
@@ -132,7 +133,8 @@ export default function Header() {
               liveScroll={true}
               cornerRadius={999}
               variant="navbar"
-              blurAmount={0.44}
+              blurAmount={0.5}
+              onLuminanceChange={setOverLightSection}
             />
               {/* Logo */}
             <Link href="/" className="flex items-center group relative z-10" title="PQS - Precision Quality Services">
@@ -144,6 +146,8 @@ export default function Header() {
                 priority
                 className={`object-contain transition-all duration-300 group-hover:opacity-90 ${
                   (isScrolled || mobileMenuOpen) ? 'w-[140px] md:w-[165px]' : 'w-[160px] md:w-[210px]'
+                } ${
+                  (isScrolled || mobileMenuOpen) && overLightSection ? 'brightness-0 opacity-90' : ''
                 } h-auto`}
               />
             </Link>
@@ -169,7 +173,9 @@ export default function Header() {
                       <motion.span
                         layoutId="navHoverPill"
                         transition={{ type: "spring", stiffness: 450, damping: 28, bounce: 0.2 }}
-                        className="absolute inset-0 rounded-full bg-white/10 pointer-events-none"
+                        className={`absolute inset-0 rounded-full pointer-events-none ${
+                          (isScrolled || mobileMenuOpen) && overLightSection ? 'bg-pqs-navy/10' : 'bg-white/10'
+                        }`}
                       />
                     )}
 
@@ -183,14 +189,24 @@ export default function Header() {
                           damping: 24, 
                           bounce: 0.32 
                         }}
-                        className="absolute inset-0 rounded-full bg-white/15 border border-white/20 pointer-events-none"
+                        className={`absolute inset-0 rounded-full border pointer-events-none ${
+                          (isScrolled || mobileMenuOpen) && overLightSection
+                            ? 'bg-pqs-navy/10 border-pqs-navy/20'
+                            : 'bg-white/15 border-white/20'
+                        }`}
                       />
                     )}
 
                     <motion.span 
                       whileTap={{ scale: 0.92 }}
                       className={`relative z-10 transition-colors duration-200 block ${
-                        isActive ? 'text-pqs-gold font-semibold' : 'text-white/90 hover:text-white'
+                        isActive
+                          ? (isScrolled || mobileMenuOpen) && overLightSection
+                            ? 'text-pqs-navy font-bold'
+                            : 'text-pqs-gold font-semibold'
+                          : (isScrolled || mobileMenuOpen) && overLightSection
+                            ? 'text-pqs-navy/85 hover:text-pqs-navy'
+                            : 'text-white/90 hover:text-white'
                       }`}
                     >
                       {item.label}
@@ -206,7 +222,11 @@ export default function Header() {
               <button 
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="text-white hover:text-pqs-gold transition-colors duration-200 cursor-pointer p-1.5 rounded-full hover:bg-white/10"
+                className={`transition-colors duration-200 cursor-pointer p-1.5 rounded-full ${
+                  (isScrolled || mobileMenuOpen) && overLightSection
+                    ? 'text-pqs-navy hover:text-pqs-gold hover:bg-pqs-navy/10'
+                    : 'text-white hover:text-pqs-gold hover:bg-white/10'
+                }`}
                 title="Search standards and services (Ctrl+K)"
                 aria-label="Open search"
               >
@@ -226,14 +246,18 @@ export default function Header() {
               <button 
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="text-white p-2 focus:outline-hidden"
+                className={`p-2 focus:outline-hidden ${
+                  (isScrolled || mobileMenuOpen) && overLightSection ? 'text-pqs-navy' : 'text-white'
+                }`}
                 aria-label="Search"
               >
                 <Search size={20} />
               </button>
               <button 
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
-                className="text-white p-2 focus:outline-hidden"
+                className={`p-2 focus:outline-hidden ${
+                  (isScrolled || mobileMenuOpen) && overLightSection ? 'text-pqs-navy' : 'text-white'
+                }`}
                 aria-label="Toggle Navigation Menu"
               >
                 {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -253,8 +277,8 @@ export default function Header() {
               transition={{ duration: 0.25, ease: "easeOut" }}
               className="lg:hidden container mx-auto px-4 mt-3"
             >
-              <div className="relative bg-transparent rounded-3xl p-6 flex flex-col gap-5 text-white font-montserrat font-medium text-sm tracking-wide">
-                <RealLiquidGlassLayer active={mobileMenuOpen} liveScroll={true} cornerRadius={24} variant="navbar" blurAmount={0.48} />
+              <div className={`relative bg-transparent rounded-3xl p-6 flex flex-col gap-5 font-montserrat font-medium text-sm tracking-wide ${overLightSection ? 'text-pqs-navy' : 'text-white'}`}>
+                <RealLiquidGlassLayer active={mobileMenuOpen} liveScroll={true} cornerRadius={24} variant="navbar" blurAmount={0.5} />
                 <Link 
                   href="/" 
                   onClick={() => setMobileMenuOpen(false)}

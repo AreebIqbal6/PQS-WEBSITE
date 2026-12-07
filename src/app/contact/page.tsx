@@ -43,7 +43,7 @@ export default function Contact() {
             {/* INFO PANEL */}
             <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="lg:w-1/3 flex flex-col gap-6">
               <motion.div variants={fadeInUp} className="relative bg-transparent border border-transparent p-8 rounded-3xl">
-                <RealLiquidGlassLayer cornerRadius={24} variant="dark" blurAmount={0.46} />
+                <RealLiquidGlassLayer cornerRadius={24} variant="dark" blurAmount={0.5} />
                 <div className="relative z-10 w-12 h-12 rounded-full bg-pqs-gold/20 flex items-center justify-center mb-6">
                   <Phone className="text-pqs-gold" size={20} />
                 </div>
@@ -58,7 +58,7 @@ export default function Contact() {
               </motion.div>
 
               <motion.div variants={fadeInUp} className="relative bg-transparent border border-transparent p-8 rounded-3xl">
-                <RealLiquidGlassLayer cornerRadius={24} variant="dark" blurAmount={0.46} />
+                <RealLiquidGlassLayer cornerRadius={24} variant="dark" blurAmount={0.5} />
                 <div className="relative z-10 w-12 h-12 rounded-full bg-pqs-gold/20 flex items-center justify-center mb-6">
                   <Mail className="text-pqs-gold" size={20} />
                 </div>
@@ -71,7 +71,7 @@ export default function Contact() {
               </motion.div>
 
               <motion.div variants={fadeInUp} className="relative bg-transparent border border-transparent p-8 rounded-3xl">
-                <RealLiquidGlassLayer cornerRadius={24} variant="dark" blurAmount={0.46} />
+                <RealLiquidGlassLayer cornerRadius={24} variant="dark" blurAmount={0.5} />
                 <div className="relative z-10 w-12 h-12 rounded-full bg-pqs-gold/20 flex items-center justify-center mb-6">
                   <MapPin className="text-pqs-gold" size={20} />
                 </div>
@@ -85,7 +85,7 @@ export default function Contact() {
             {/* FORM PANEL */}
             <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="lg:w-2/3 flex flex-col">
               <motion.div variants={fadeInUp} className="bg-transparent border border-transparent p-10 md:p-14 rounded-3xl relative flex-1 flex flex-col justify-between">
-                <RealLiquidGlassLayer cornerRadius={24} variant="dark" blurAmount={0.46} />
+                <RealLiquidGlassLayer cornerRadius={24} variant="dark" blurAmount={0.5} />
                 {state?.success ? (
                   <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative z-10 flex flex-col items-center justify-center text-center py-12 h-full">
                     <CheckCircle2 className="text-pqs-gold w-20 h-20 mb-6" />

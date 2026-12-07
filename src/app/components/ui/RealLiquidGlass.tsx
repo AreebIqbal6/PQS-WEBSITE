@@ -4,7 +4,8 @@ import React, { useEffect, useRef } from "react";
 import { DEFAULTS, LiquidGlass } from "@ybouane/liquidglass";
 import type { GlassConfig } from "@ybouane/liquidglass";
 
-const SHADOW_PAD = 32;
+// Matches @ybouane/liquidglass dist/defaults.js SHADOW_PAD = 20
+const SHADOW_PAD = 20;
 
 interface SharedRenderer {
   canvas: HTMLCanvasElement;
@@ -79,8 +80,10 @@ function drawCoverImage(
 }
 
 /**
- * Samples the real visible page sections & images intersecting `targetRect`
- * so fixed/floating or overlaid WebGL liquid glass refracts the true live page underneath.
+ * Samples the real visible page sections, photographs, and colored headings intersecting `targetRect`
+ * with ZERO artificial dark smog tint — letting @ybouane/liquidglass's exact Frosted Glass preset
+ * (`#glass-fp2`: blurAmount 0.5, DEFAULTS refraction/edge/brightness) diffuse true page pixels.
+ * Returns `true` when the sampled backdrop center is bright (e.g. over #fafafa sections).
  */
 function paintBackdropRegion(
   ctx: CanvasRenderingContext2D,
@@ -89,7 +92,7 @@ function paintBackdropRegion(
   pad: number,
   dpr: number,
   variant: "dark" | "light" | "navbar"
-) {
+): boolean {
   const W = Math.round((targetRect.width + pad * 2) * dpr);
   const H = Math.round((targetRect.height + pad * 2) * dpr);
   const originX = targetRect.left - pad;
@@ -98,11 +101,11 @@ function paintBackdropRegion(
   ctx.save();
   ctx.clearRect(0, 0, W, H);
 
-  // Base fallback fill matching PQS navy/light surface
+  // Base surface matching page tone before intersecting sections overwrite
   ctx.fillStyle = variant === "light" ? "#f4f6f9" : "#061221";
   ctx.fillRect(0, 0, W, H);
 
-  // 1. Paint intersecting sections' real background colors
+  // 1. Paint intersecting sections' true background colors
   const sections = document.querySelectorAll<HTMLElement>("main section, main > div > section");
   sections.forEach((sec) => {
     const r = sec.getBoundingClientRect();
@@ -121,7 +124,7 @@ function paintBackdropRegion(
     }
   });
 
-  // 2. Paint intersecting real page photographs (Hero spools, inspector.jpg, services_hero.jpg, etc.)
+  // 2. Paint intersecting real photographs (Hero spools, inspector.jpg, services_hero.jpg, etc.)
   const imgs = document.querySelectorAll<HTMLImageElement>("main img");
   imgs.forEach((img) => {
     if (hostEl.contains(img)) return;
@@ -130,7 +133,7 @@ function paintBackdropRegion(
     if (r.bottom < originY || r.top > originY + targetRect.height + pad * 2) return;
     if (r.right < originX || r.left > originX + targetRect.width + pad * 2) return;
 
-    const opacity = Math.max(0.28, parseFloat(getComputedStyle(img).opacity || "1"));
+    const opacity = Math.max(0.32, parseFloat(getComputedStyle(img).opacity || "1"));
     drawCoverImage(
       ctx,
       img,
@@ -138,86 +141,106 @@ function paintBackdropRegion(
       (r.top - originY) * dpr,
       r.width * dpr,
       r.height * dpr,
-      variant === "navbar" ? Math.max(0.62, opacity) : opacity
+      variant === "navbar" ? Math.max(0.75, opacity) : opacity
     );
   });
 
-  // 2b. For live-scrolling glass bars, sample intersecting headings & dark cards so scrolling over light bands visibly refracts moving bands
+  // 3. Paint intersecting typography & gold/navy accents softly so scrolling over clean sections refracts real bands
   if (variant === "navbar" || variant === "light") {
-    const blocks = document.querySelectorAll<HTMLElement>("main h1, main h2, main article, main [data-pqs-refract]");
+    const blocks = document.querySelectorAll<HTMLElement>(
+      "main h1, main h2, main article, main [data-pqs-refract]"
+    );
     blocks.forEach((el) => {
       if (hostEl.contains(el)) return;
       const r = el.getBoundingClientRect();
       if (r.width < 48 || r.height < 16) return;
       if (r.bottom < originY || r.top > originY + targetRect.height + pad * 2) return;
       if (r.right < originX || r.left > originX + targetRect.width + pad * 2) return;
-      ctx.fillStyle = variant === "navbar" ? "rgba(200, 169, 81, 0.22)" : "rgba(10, 30, 53, 0.08)";
+
+      const color = getComputedStyle(el).color;
+      ctx.fillStyle = color && color !== "rgba(0, 0, 0, 0)" ? color : "rgba(10, 30, 53, 0.35)";
+      ctx.globalAlpha = 0.24;
       ctx.fillRect(
         (r.left - originX) * dpr,
         (r.top - originY) * dpr,
         r.width * dpr,
         r.height * dpr
       );
+      ctx.globalAlpha = 1;
     });
   }
 
-  // 3. Calibrated optical tint & specular ambient wash for crisp legibility across both dark navy and white sections
-  if (variant === "navbar") {
-    ctx.fillStyle = "rgba(10, 30, 53, 0.56)";
-    ctx.fillRect(0, 0, W, H);
+  // 4. For static dark-navy cards without underlying photography, provide subtle warm-gold/navy depth
+  if (variant === "dark") {
     const grad = ctx.createLinearGradient(0, 0, W, H);
-    grad.addColorStop(0, "rgba(200, 169, 81, 0.16)");
-    grad.addColorStop(0.5, "rgba(21, 50, 84, 0.20)");
-    grad.addColorStop(1, "rgba(200, 169, 81, 0.12)");
+    grad.addColorStop(0, "rgba(255, 255, 255, 0.08)");
+    grad.addColorStop(0.5, "rgba(200, 169, 81, 0.07)");
+    grad.addColorStop(1, "rgba(255, 255, 255, 0.04)");
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-  } else if (variant === "dark") {
-    ctx.fillStyle = "rgba(10, 30, 53, 0.42)";
-    ctx.fillRect(0, 0, W, H);
-    const grad = ctx.createLinearGradient(0, 0, W, H);
-    grad.addColorStop(0, "rgba(200, 169, 81, 0.14)");
-    grad.addColorStop(0.48, "rgba(21, 50, 84, 0.24)");
-    grad.addColorStop(1, "rgba(200, 169, 81, 0.10)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-  } else {
-    ctx.fillStyle = "rgba(255, 255, 255, 0.34)";
     ctx.fillRect(0, 0, W, H);
   }
 
   ctx.restore();
+
+  // Sample average relative luminance across 3 points of the glass interior for adaptive foreground contrast
+  try {
+    const sampleY = Math.min(H - 1, Math.max(0, Math.round(H * 0.5)));
+    let lumSum = 0;
+    const xs = [0.2, 0.5, 0.8];
+    for (const xf of xs) {
+      const sx = Math.min(W - 1, Math.max(0, Math.round(W * xf)));
+      const pixel = ctx.getImageData(sx, sampleY, 1, 1).data;
+      lumSum += (0.299 * pixel[0] + 0.587 * pixel[1] + 0.114 * pixel[2]) / 255;
+    }
+    return lumSum / xs.length > 0.55;
+  } catch {
+    return variant === "light";
+  }
 }
 
 export interface RealLiquidGlassProps {
-  /** Whether the glass should continuously re-sample on page scroll (e.g., fixed navbar or sticky bar). */
+  /** Continuously re-sample on page scroll (e.g., fixed floating pill navbar or sticky bar). */
   liveScroll?: boolean;
-  /** Corner radius in CSS pixels (use 999 for pill navbar). */
+  /** Corner radius in CSS pixels (use 999 for full pill). */
   cornerRadius?: number;
-  /** Surface tone calibration. */
+  /** Surface context hint. */
   variant?: "dark" | "light" | "navbar";
-  /** Disable rendering when element is transparent (e.g., unscrolled navbar). */
+  /** Disable rendering when element is transparent (e.g., unscrolled top navbar). */
   active?: boolean;
-  /** Frosted blur strength (0.35 - 0.55). */
+  /** Exact ybouane Frosted Glass default: 0.5. */
   blurAmount?: number;
+  /** Optional callback reporting whether the refracted backdrop beneath the glass is light (true) or dark (false). */
+  onLuminanceChange?: (isLight: boolean) => void;
 }
 
 /**
- * Pure WebGL Frosted Liquid Glass backdrop layer powered by @ybouane/liquidglass's real GlassRenderer.
+ * Pure WebGL Frosted Glass backdrop layer matching the exact `Frosted Glass` preset
+ * (`#glass-fp2`: `{ ...DEFAULTS, blurAmount: 0.5, cornerRadius }`) from https://liquid-glass.ybouane.com/.
  * Zero CSS backdrop-filter, zero drag glass, single shared WebGL context, 60fps scroll-reactive.
  */
 export function RealLiquidGlassLayer({
   liveScroll = false,
-  cornerRadius = 20,
+  cornerRadius = 40,
   variant = "dark",
   active = true,
-  blurAmount = 0.44,
+  blurAmount = 0.5,
+  onLuminanceChange,
 }: RealLiquidGlassProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const lastLightRef = useRef<boolean | null>(null);
+  const onLumRef = useRef(onLuminanceChange);
+  onLumRef.current = onLuminanceChange;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const host = canvas?.parentElement;
-    if (!canvas || !host || !active) return;
+    if (!canvas || !host || !active) {
+      if (lastLightRef.current !== null) {
+        lastLightRef.current = null;
+        onLumRef.current?.(false);
+      }
+      return;
+    }
 
     const renderer = getSharedGlassRenderer();
     if (!renderer) return;
@@ -244,26 +267,24 @@ export function RealLiquidGlassLayer({
       canvas.style.height = `${rect.height + pad * 2}px`;
 
       const src = getSourceCanvas(W, H);
-      const srcCtx = src.getContext("2d");
+      const srcCtx = src.getContext("2d", { willReadFrequently: true });
       if (!srcCtx) return;
 
-      paintBackdropRegion(srcCtx, host, rect, pad, dpr, variant);
+      const isLight = paintBackdropRegion(srcCtx, host, rect, pad, dpr, variant);
+      if (lastLightRef.current !== isLight) {
+        lastLightRef.current = isLight;
+        onLumRef.current?.(isLight);
+      }
 
+      // Exact ybouane.com "Frosted Glass" (#glass-fp2) preset: DEFAULTS + blurAmount: 0.5 + floating: false
       const clampedRadius = Math.min(cornerRadius, rect.height / 2);
       const config: GlassConfig = {
         ...DEFAULTS,
         floating: false,
         button: false,
         cornerRadius: clampedRadius,
-        zRadius: Math.min(24, clampedRadius),
+        zRadius: Math.min(DEFAULTS.zRadius, clampedRadius),
         blurAmount,
-        chromAberration: variant === "navbar" ? 0.17 : 0.14,
-        refraction: variant === "navbar" ? 1.16 : 1.12,
-        edgeHighlight: variant === "navbar" ? 0.24 : 0.18,
-        specular: variant === "navbar" ? 0.30 : 0.24,
-        fresnel: 1.0,
-        brightness: variant === "light" ? 0.16 : variant === "navbar" ? -0.14 : -0.16,
-        shadowOpacity: variant === "navbar" ? 0.34 : 0.24,
       };
 
       renderer.uploadAndBlur(src, 0, 0, W, H, config.blurAmount);
@@ -277,7 +298,7 @@ export function RealLiquidGlassLayer({
     };
 
     const scheduleRender = () => {
-      if (rafId || !isVisible) return;
+      if (rafId || (!isVisible && !liveScroll)) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = 0;
         renderOnce();
@@ -300,9 +321,8 @@ export function RealLiquidGlassLayer({
       window.addEventListener("scroll", scheduleRender, { passive: true });
     }
 
-    // Initial render + refresh once images settle
     scheduleRender();
-    const settleTimer = window.setTimeout(scheduleRender, 260);
+    const settleTimer = window.setTimeout(scheduleRender, 240);
 
     return () => {
       window.clearTimeout(settleTimer);

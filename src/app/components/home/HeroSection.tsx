@@ -41,7 +41,7 @@ export default function HeroSection() {
               className="relative inline-flex items-center gap-3 px-5 py-2 rounded-full bg-transparent mb-8 transition-colors group"
               title="Learn more about PQS"
             >
-              <RealLiquidGlassLayer cornerRadius={999} variant="navbar" blurAmount={0.42} />
+              <RealLiquidGlassLayer cornerRadius={999} variant="navbar" blurAmount={0.5} />
               <span className="relative z-10 w-1.5 h-1.5 rounded-full bg-pqs-gold"></span>
               <h2 className="relative z-10 font-montserrat font-medium tracking-wide text-xs md:text-sm text-gray-200 group-hover:text-pqs-gold transition-colors">
                 Making Compliance Real

@@ -26,7 +26,7 @@ export default function AccreditationsSection() {
             transition={{ duration: 0.5 }}
             className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-transparent border border-transparent mb-6"
           >
-            <RealLiquidGlassLayer cornerRadius={999} variant="dark" blurAmount={0.42} />
+            <RealLiquidGlassLayer cornerRadius={999} variant="dark" blurAmount={0.5} />
             <ShieldCheck size={15} className="relative z-10 text-pqs-gold" />
             <span className="relative z-10 text-pqs-gold font-montserrat font-semibold text-xs tracking-wide">
               Accredited Frameworks &bull; Global Standards
@@ -69,7 +69,7 @@ export default function AccreditationsSection() {
               whileHover={{ y: -4 }}
               className="group relative rounded-2xl bg-transparent border border-transparent p-6 flex flex-col justify-between transition-all duration-200"
             >
-              <RealLiquidGlassLayer cornerRadius={18} variant="dark" blurAmount={0.44} />
+              <RealLiquidGlassLayer cornerRadius={18} variant="dark" blurAmount={0.5} />
               <div className="relative z-10">
                 {/* Badge Card Wrapper */}
                 <Link 
@@ -148,7 +148,7 @@ export default function AccreditationsSection() {
           transition={{ duration: 0.5 }}
           className="relative mt-16 rounded-2xl bg-transparent border border-transparent p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8"
         >
-          <RealLiquidGlassLayer cornerRadius={18} variant="dark" blurAmount={0.44} />
+          <RealLiquidGlassLayer cornerRadius={18} variant="dark" blurAmount={0.5} />
           <div className="relative z-10 max-w-2xl text-center md:text-left">
             <h4 className="text-2xl md:text-3xl font-montserrat font-bold text-white mb-2">
               Need Verification or Audit Preparation for Your Facility?

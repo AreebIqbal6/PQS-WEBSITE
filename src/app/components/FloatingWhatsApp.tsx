@@ -22,7 +22,7 @@ export default function FloatingWhatsApp() {
             transition={{ duration: 0.25, ease: "easeOut" }}
             className="relative mb-4 w-80 rounded-2xl bg-transparent border border-transparent p-5 text-white"
           >
-            <RealLiquidGlassLayer active={isOpen} liveScroll={true} cornerRadius={18} variant="navbar" blurAmount={0.46} />
+            <RealLiquidGlassLayer active={isOpen} liveScroll={true} cornerRadius={18} variant="navbar" blurAmount={0.5} />
             <div className="relative z-10 flex items-center justify-between pb-3 border-b border-white/10 mb-3">
               <div className="flex items-center gap-2.5">
                 <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse" />

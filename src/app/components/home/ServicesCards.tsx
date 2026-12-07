@@ -28,7 +28,7 @@ export default function ServicesCards() {
               transition={{ duration: 0.25, ease: "easeOut" }}
               className="rounded-2xl p-8 group transition-all duration-200 relative h-full cursor-pointer"
             >
-              <RealLiquidGlassLayer cornerRadius={18} variant="dark" blurAmount={0.44} />
+              <RealLiquidGlassLayer cornerRadius={18} variant="dark" blurAmount={0.5} />
               <div className="relative z-10">
               <div className="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 group-hover:border-pqs-gold/40 transition-colors duration-200">
                 <BookOpen size={24} className="text-pqs-gold" />
@@ -52,7 +52,7 @@ export default function ServicesCards() {
               transition={{ duration: 0.25, ease: "easeOut" }}
               className="rounded-2xl p-8 group transition-all duration-200 relative h-full md:translate-y-6 cursor-pointer"
             >
-              <RealLiquidGlassLayer cornerRadius={18} variant="dark" blurAmount={0.44} />
+              <RealLiquidGlassLayer cornerRadius={18} variant="dark" blurAmount={0.5} />
               <div className="relative z-10">
               <div className="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 group-hover:border-pqs-gold/40 transition-colors duration-200">
                 <Layers size={24} className="text-pqs-gold" />
@@ -76,7 +76,7 @@ export default function ServicesCards() {
               transition={{ duration: 0.25, ease: "easeOut" }}
               className="rounded-2xl p-8 group transition-all duration-200 relative h-full cursor-pointer"
             >
-              <RealLiquidGlassLayer cornerRadius={18} variant="dark" blurAmount={0.44} />
+              <RealLiquidGlassLayer cornerRadius={18} variant="dark" blurAmount={0.5} />
               <div className="relative z-10">
               <div className="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 group-hover:border-pqs-gold/40 transition-colors duration-200">
                 <Search size={24} className="text-pqs-gold" />

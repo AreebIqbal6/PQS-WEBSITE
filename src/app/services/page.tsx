@@ -259,7 +259,7 @@ export default function Services() {
           {/* STICKY SERVICE TABS BAR */}
           <div className="sticky top-[68px] md:top-[76px] z-30 py-2 mb-12 md:mb-16 -mx-4 px-4 flex justify-center">
             <div className="relative inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-2xl md:rounded-full bg-transparent border border-transparent max-w-4xl">
-              <RealLiquidGlassLayer liveScroll={true} cornerRadius={999} variant="light" blurAmount={0.44} />
+              <RealLiquidGlassLayer liveScroll={true} cornerRadius={999} variant="light" blurAmount={0.5} />
               {tabs.map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
